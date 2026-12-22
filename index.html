@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ewolucja na dwóch nogach</title>
+<meta name="description" content="Ludziki, których nikt nie nauczył chodzić, uczą się biegać i boksować. Oglądaj wyścigi i walki, obstawiaj, wejdź na ring.">
+<meta property="og:title" content="Ewolucja na dwóch nogach">
+<meta property="og:description" content="Ludziki, których nikt nie nauczył chodzić, uczą się biegać i boksować.">
+<meta property="og:image" content="https://byterpp.github.io/ewolucja-stworkow/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a36'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 12l-4 7 5 3-1 6M14 19l-3 4-5 0M18 12l5 4 3-2M18 12l-6 0-3 4'/%3E%3C/g%3E%3Ccircle cx='20' cy='6.5' r='3.2' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="Scena 3D. Przeciągnij, żeby obrócić widok, kółkiem przybliżasz."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="fade" aria-hidden="true"></div>
+
+  <header>
+    <nav class="group" id="leagues" aria-label="Dyscyplina"><button data-league="walk">Bieg</button><button data-league="fight">Walka</button></nav>
+    <h1 id="title"></h1>
+    <p id="about"></p>
+  </header>
+
+  <section id="board" class="panel" aria-label="Kolejność w wyścigu"><p id="clock"></p><ol id="ranks"></ol></section>
+
+  <section id="hud" hidden aria-label="Stan walki">
+    <div class="side left"><p><b></b><span></span></p><div class="bar"><i class="lost"></i><i class="life"></i></div><div class="breath"><i></i></div></div>
+    <p id="round"></p>
+    <div class="side right"><p><span></span><b></b></p><div class="bar"><i class="lost"></i><i class="life"></i></div><div class="breath"><i></i></div></div>
+  </section>
+
+  <p id="banner" role="status"></p>
+
+  <section id="card" class="panel" hidden aria-label="Wybrana osoba">
+    <button id="card-close" class="x" aria-label="Zamknij">×</button>
+    <h2 id="card-name"></h2>
+    <p id="card-facts"></p>
+    <div class="row"><button id="card-play">Złap i rzuć</button><button id="card-link">Kopiuj link</button></div>
+  </section>
+
+  <section id="bets" class="panel" hidden aria-label="Zakłady">
+    <div class="head"><h2>Kto wygra?</h2><p id="wallet"></p></div>
+    <p id="bet-about"></p>
+    <div id="runners"></div>
+    <div class="row"><span>Stawka</span><div id="stakes" class="group"></div></div>
+  </section>
+
+  <section id="pad" hidden aria-label="Sterowanie w walce">
+    <div class="cluster"><button data-act="back"><kbd>←</kbd>cofnij</button><button data-act="near"><kbd>→</kbd>podejdź</button><button data-act="block"><kbd>↑</kbd>garda</button><button data-act="duck"><kbd>↓</kbd>unik</button></div>
+    <div class="cluster"><button data-act="jab"><kbd>A</kbd>prosty</button><button data-act="cross"><kbd>S</kbd>mocny</button><button data-act="upper"><kbd>D</kbd>podbródkowy</button><button data-act="low"><kbd>Z</kbd>niskie kopnięcie</button><button data-act="kick"><kbd>X</kbd>kopnięcie</button></div>
+  </section>
+
+  <footer id="dock" class="panel">
+    <button id="play" class="round" aria-label="Pauza"></button>
+    <div id="speeds" class="group" aria-label="Tempo oglądania"></div>
+    <div id="chart"></div>
+    <div class="buttons">
+      <button id="skip" class="main">Przewiń 10 pokoleń</button><button id="skip-more">50</button>
+      <button id="solo">Walcz sam</button><button id="ancestors"></button><button id="bet">Obstaw</button>
+      <button id="back" class="main" hidden>Wróć do ewolucji</button>
+      <label class="pick"><span>Tor</span><select id="world"></select></label>
+      <button id="mute" class="icon" aria-label="Wycisz dźwięk"></button><button id="reset">Od nowa</button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
